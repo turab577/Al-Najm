@@ -7,7 +7,8 @@ import { courses, faqs, WA, EMAIL, PHONE, tutorTypes, qualifications } from "../
 import { Logo } from "./Header";
 import Art from "./Art";
 import CourseIcon from "./CourseIcon";
-import { blogs, fmtDate } from "../lib/blogs";
+import { fmtDate } from "../lib/blogs";
+import { getPosts } from "../lib/articles";
 
 export { WaIcon } from "./WaIcon";
 import { WaIcon } from "./WaIcon";
@@ -53,9 +54,19 @@ export const Visual = ({ name, scene = "quran", alt }) => {
   );
 };
 
-export const BlogCard = ({ b }) => (
+// Shows the whole image at any aspect ratio (never cropped); a blurred copy fills the empty space.
+export const FitImage = ({ src, alt, sizes, priority }) => (
+  <>
+    <Image src={src} alt="" aria-hidden fill sizes="64px" className="fit-bg" />
+    <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="fit-fg" style={{ objectFit: "contain" }} />
+  </>
+);
+
+export const BlogCard = ({ b }) => {
+  const src = b.cover || pic(`/images/blog/${b.slug}`);
+  return (
   <Link href={`/blog/${b.slug}`} className="card blog">
-    <div className="blog-art">{pic(`/images/blog/${b.slug}`) ? <Image src={pic(`/images/blog/${b.slug}`)} alt={b.title} fill sizes="(max-width:640px) 100vw, 400px" style={{ objectFit: "cover" }} /> : <Art scene={b.art} id={b.slug} label={b.title} />}</div>
+    <div className="blog-art">{src ? <FitImage src={src} alt={b.title} sizes="(max-width:640px) 100vw, 400px" /> : <Art scene={b.art} id={b.slug} label={b.title} />}</div>
     <div className="blog-body">
       <div className="blog-meta"><span className="pill">{b.category}</span><small>{fmtDate(b.date)} · {b.read}</small></div>
       <h3>{b.title}</h3>
@@ -63,10 +74,11 @@ export const BlogCard = ({ b }) => (
       <span className="link">Read article <ArrowRight size={16} /></span>
     </div>
   </Link>
-);
+  );
+};
 
-export const BlogGrid = ({ limit, skip }) => (
-  <div className="grid g3">{blogs.filter((b) => b.slug !== skip).slice(0, limit).map((b) => <BlogCard key={b.slug} b={b} />)}</div>
+export const BlogGrid = async ({ limit, skip }) => (
+  <div className="grid g3">{(await getPosts()).filter((b) => b.slug !== skip).slice(0, limit).map((b) => <BlogCard key={b.slug} b={b} />)}</div>
 );
 
 export const CourseCard = ({ c }) => {

@@ -286,3 +286,37 @@ h1,h2,h3,h4{font-family:var(--display),sans-serif;font-weight:700;line-height:1.
 }
 .fcontact{display:flex;align-items:center;gap:10px}
 .fcontact svg{flex:none;color:var(--gold)}
+
+/* Brand photo treatment: every photo gets the same navy-blue grade so mixed
+   stock images look like one set. Uploaded article covers get it automatically. */
+.visual img,.course .media img,.blog-art img,.post .cover img,.hero-img img,img.banner,.banner img{
+  filter:grayscale(.55) sepia(.3) hue-rotate(185deg) saturate(1.6) brightness(.9) contrast(1.06)}
+.visual,.course .media,.blog-art,.post .cover,.hero-img,.banner{isolation:isolate}
+.visual:has(img)::after,.course .media::after,.blog-art:has(img)::after,.post .cover:has(img)::after,.hero-img::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(160deg,rgba(28,49,102,.12),rgba(10,22,51,.38));mix-blend-mode:multiply}
+.hero-img{position:relative}
+
+/* Rich article HTML from the admin editor */
+.post .rich h1,.post .rich h2,.post .rich h3,.post .rich h4,.post .rich h5,.post .rich h6{margin:36px 0 12px;color:var(--navy)}
+.post .rich h1{font-size:2rem}.post .rich h3{font-size:1.3rem}.post .rich h4{font-size:1.12rem}.post .rich h5{font-size:1rem}.post .rich h6{font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
+.post .rich li>p{margin:0}
+.post .rich ol{list-style:decimal;padding-left:1.6em;display:block;margin:10px 0 20px}
+.post .rich ol li{padding-left:6px;margin-bottom:8px}.post .rich ol li::before{display:none}
+.post .rich ol li::marker{color:var(--gold);font-weight:700}
+.post .rich strong,.post .rich b{color:var(--text)}
+.post .rich a{color:var(--navy3);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.post .rich blockquote p{margin:0;color:#fff}
+.post .rich hr{border:0;border-top:2px solid var(--line);margin:36px 0}
+.post .rich code{background:var(--gold-soft);padding:2px 6px;border-radius:5px;font-size:.92em}
+.post .rich pre{background:var(--navy);color:#E5E9F5;padding:18px 22px;border-radius:14px;overflow-x:auto;margin:20px 0}.post .rich pre code{background:none;color:inherit;padding:0}
+.post .rich img{display:block;width:100%;height:auto;border-radius:var(--r);margin:28px 0;box-shadow:var(--shadow);
+  filter:grayscale(.55) sepia(.3) hue-rotate(185deg) saturate(1.6) brightness(.9) contrast(1.06)}
+
+/* Article images are never cropped: full image on top, blurred copy behind */
+.blog-art,.post .cover{background:var(--navy)}
+.fit-bg{object-fit:cover;filter:blur(22px) grayscale(.55) sepia(.3) hue-rotate(185deg) saturate(1.6) brightness(.6)!important;transform:scale(1.2)}
+.fit-fg{z-index:1}
+.blog:hover .blog-art .fit-fg{transform:scale(1.03)}
+.blog:hover .blog-art .fit-bg{transform:scale(1.2)}
+.blog-art:has(img)::after,.post .cover:has(img)::after{z-index:2}

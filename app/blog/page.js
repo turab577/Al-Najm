@@ -1,6 +1,6 @@
 import { PageHero, BlogGrid, CtaBand } from "../components/ui";
 
-export const metadata = { title: "Blog", description: "Articles on Quran learning, Tajweed, Hifz and Islamic parenting." };
+export const metadata = { title: "Blog", description: "Articles on Quran learning, Tajweed, Hifz and Islamic parenting.", alternates: { canonical: "/blog" } };
 
 export default function Blog() {
   return (
