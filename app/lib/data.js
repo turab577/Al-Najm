@@ -121,15 +121,15 @@ export const tutorTypes = [
 
 export const plans = {
   individual: [
-    ["Starter", 30, "4 classes / month", ["1 class per week", "30 min sessions", "Monthly report"]],
-    ["Regular", 40, "8 classes / month", ["2 classes per week", "30 min sessions", "Monthly report"]],
-    ["Popular", 50, "12 classes / month", ["3 classes per week", "30 min sessions", "Course materials", "Monthly report"], true],
-    ["Intensive", 70, "20 classes / month", ["5 classes per week", "30 min sessions", "Priority scheduling", "Completion certificate"]],
+    ["Starter", 30, "4 classes / month", ["1 class per week", "30 min sessions", "Monthly report"], false, "starter"],
+    ["Regular", 40, "8 classes / month", ["2 classes per week", "30 min sessions", "Monthly report"], false, "regular"],
+    ["Popular", 50, "12 classes / month", ["3 classes per week", "30 min sessions", "Course materials", "Monthly report"], true, "popular"],
+    ["Intensive", 70, "20 classes / month", ["5 classes per week", "30 min sessions", "Priority scheduling", "Completion certificate"], false, "intensive"],
   ],
   family: [
-    ["2 Students", 75, "8 classes each / month", ["2 classes per week each", "30 min sessions", "Shared reports"]],
-    ["3 Students", 105, "8 classes each / month", ["2 classes per week each", "30 min sessions", "Shared reports"], true],
-    ["4+ Students", 130, "8 classes each / month", ["Custom schedule", "30 min sessions", "Dedicated coordinator"]],
+    ["2 Students", 75, "8 classes each / month", ["2 classes per week each", "30 min sessions", "Shared reports"], false, 2],
+    ["3 Students", 105, "8 classes each / month", ["2 classes per week each", "30 min sessions", "Shared reports"], true, 3],
+    ["4 Students", 130, "8 classes each / month", ["Custom schedule", "30 min sessions", "Dedicated coordinator", "+$30 per extra student"], false, 4],
   ],
 };
 
